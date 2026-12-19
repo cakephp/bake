@@ -207,7 +207,9 @@ class GeneratedCodeTest extends TestCase
 
         $this->assertSame(0, $status, "Rector reported issues in generated PHP:\n" . $report);
         foreach (array_keys($files) as $file) {
-            $this->assertStringContainsString('[file] ' . $file, $report, 'Rector did not inspect ' . $file);
+            // Rector reports resolved paths, e.g. /private/var/... for the /var/... temp dir on macOS.
+            $reported = realpath($file) ?: $file;
+            $this->assertStringContainsString('[file] ' . $reported, $report, 'Rector did not inspect ' . $file);
         }
     }
 
