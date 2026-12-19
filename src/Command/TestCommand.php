@@ -29,7 +29,6 @@ use Cake\Utility\Inflector;
 use ReflectionClass;
 use UnexpectedValueException;
 use function Cake\Core\namespaceSplit;
-use function Cake\Core\pluginSplit;
 
 /**
  * Command class for generating test files.
@@ -290,11 +289,11 @@ class TestCommand extends BakeCommand
         $hasFixtureFactories = $this->hasFixtureFactories();
 
         if (!$this->args->getOption('no-fixture')) {
-            if ($hasFixtureFactories) {
-                $this->io->info('Fixture Factories plugin detected - skipping fixture property generation.');
-            } elseif ($this->args->getOption('fixtures')) {
+            if ($this->args->getOption('fixtures')) {
                 $fixtures = array_map('trim', explode(',', (string)$this->args->getOption('fixtures')));
                 $this->fixtures = array_filter($fixtures);
+            } elseif ($hasFixtureFactories) {
+                $this->io->info('Fixture Factories plugin detected - skipping fixture property generation.');
             } elseif ($this->typeCanDetectFixtures($type) && class_exists($fullClassName)) {
                 $this->io->out('Bake is detecting possible fixtures...');
                 $testSubject = $this->buildTestSubject($type, $fullClassName);
@@ -361,17 +360,6 @@ class TestCommand extends BakeCommand
         }
 
         return false;
-    }
-
-    /**
-     * Check if the CakePHP Fixture Factories plugin is available
-     *
-     * @return bool
-     */
-    protected function hasFixtureFactories(): bool
-    {
-        return class_exists('CakephpFixtureFactories\Plugin')
-            || class_exists('CakephpFixtureFactories\CakephpFixtureFactoriesPlugin');
     }
 
     /**
@@ -569,11 +557,7 @@ class TestCommand extends BakeCommand
             return;
         }
 
-        $models = [$model->getAlias()];
-        foreach ($models as $model) {
-            [, $model] = pluginSplit($model);
-            $this->processModel($subject->{$model});
-        }
+        $this->processModel($model);
     }
 
     /**

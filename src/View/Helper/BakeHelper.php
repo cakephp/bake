@@ -518,7 +518,7 @@ class BakeHelper extends Helper
     ): string {
         $output = implode(
             $delimiter,
-            array_map(function ($string) use ($delimiter): string {
+            array_map(function (array|string $string) use ($delimiter): string {
                 if (is_string($string)) {
                     return $string;
                 }

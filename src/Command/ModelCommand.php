@@ -1453,6 +1453,12 @@ class ModelCommand extends BakeCommand
         if ($this->args->getOption('no-fixture')) {
             return;
         }
+        if ($this->hasFixtureFactories()) {
+            $this->io->info('Fixture Factories plugin detected - skipping fixture generation.');
+            $this->io->info(sprintf('Bake a factory instead: `bin/cake bake fixture_factory %s`', $className));
+
+            return;
+        }
         $fixture = new FixtureCommand();
         $fixtureArgs = new Arguments(
             [$className],
