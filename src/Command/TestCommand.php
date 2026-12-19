@@ -28,6 +28,7 @@ use Cake\Utility\Filesystem;
 use Cake\Utility\Inflector;
 use ReflectionClass;
 use UnexpectedValueException;
+
 use function Cake\Core\namespaceSplit;
 
 /**
