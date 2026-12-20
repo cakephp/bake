@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<files psalm-version="7.45.2@50371b8af98feded6fade1a1be5d6f9e7f89db8c">
+  <file src="src/CodeGen/CodeParser.php">
+    <PossiblyFalseOperand>
+      <code><![CDATA[strrpos($name, '\\', -1)]]></code>
+    </PossiblyFalseOperand>
+    <PossiblyNullReference>
+      <code><![CDATA[getText]]></code>
+    </PossiblyNullReference>
+  </file>
+  <file src="src/CodeGen/ImportHelper.php">
+    <PossiblyFalseOperand>
+      <code><![CDATA[strrpos($class, '\\', -1)]]></code>
+    </PossiblyFalseOperand>
+  </file>
+  <file src="src/Command/BakeCommand.php">
+    <InvalidReturnStatement>
+      <code><![CDATA[str_replace('/', DIRECTORY_SEPARATOR, $path)]]></code>
+    </InvalidReturnStatement>
+    <InvalidReturnType>
+      <code><![CDATA[string]]></code>
+    </InvalidReturnType>
+    <PossiblyUnusedReturnValue>
+      <code><![CDATA[bool]]></code>
+    </PossiblyUnusedReturnValue>
+  </file>
+  <file src="src/Command/ControllerAllCommand.php">
+    <RedundantPropertyInitializationCheck>
+      <code><![CDATA[$this->controllerCommand]]></code>
+      <code><![CDATA[new ControllerCommand()]]></code>
+    </RedundantPropertyInitializationCheck>
+  </file>
+  <file src="src/Command/EntryCommand.php">
+    <MoreSpecificImplementedParamType>
+      <code><![CDATA[$argv]]></code>
+      <code><![CDATA[$argv]]></code>
+    </MoreSpecificImplementedParamType>
+  </file>
+  <file src="src/Command/FixtureCommand.php">
+    <InvalidOperand>
+      <code><![CDATA[$i + 1.5]]></code>
+    </InvalidOperand>
+    <UnusedVariable>
+      <code><![CDATA[$records]]></code>
+    </UnusedVariable>
+  </file>
+  <file src="src/Command/ModelAllCommand.php">
+    <RedundantPropertyInitializationCheck>
+      <code><![CDATA[$this->modelCommand]]></code>
+      <code><![CDATA[new ModelCommand()]]></code>
+    </RedundantPropertyInitializationCheck>
+  </file>
+  <file src="src/Command/ModelCommand.php">
+    <PossiblyUnusedParam>
+      <code><![CDATA[$name]]></code>
+      <code><![CDATA[$primaryKey]]></code>
+    </PossiblyUnusedParam>
+    <UnnecessaryVarAnnotation>
+      <code><![CDATA[\Cake\ORM\Association]]></code>
+    </UnnecessaryVarAnnotation>
+  </file>
+  <file src="src/Command/PluginCommand.php">
+    <InternalClass>
+      <code><![CDATA[new Filesystem()]]></code>
+    </InternalClass>
+    <InternalMethod>
+      <code><![CDATA[findRecursive]]></code>
+    </InternalMethod>
+    <PossiblyFalseOperand>
+      <code><![CDATA[strrpos((string)$template, 'Plugin' . DIRECTORY_SEPARATOR)]]></code>
+    </PossiblyFalseOperand>
+    <UnusedVariable>
+      <code><![CDATA[$choice]]></code>
+    </UnusedVariable>
+  </file>
+  <file src="src/Command/TemplateAllCommand.php">
+    <RedundantPropertyInitializationCheck>
+      <code><![CDATA[$this->templateCommand]]></code>
+      <code><![CDATA[new TemplateCommand()]]></code>
+    </RedundantPropertyInitializationCheck>
+  </file>
+  <file src="src/Command/TemplateCommand.php">
+    <ArgumentTypeCoercion>
+      <code><![CDATA[$base . '\Controller\AppController']]></code>
+    </ArgumentTypeCoercion>
+    <UnusedVariable>
+      <code><![CDATA[$displayField]]></code>
+      <code><![CDATA[$fields]]></code>
+      <code><![CDATA[$hidden]]></code>
+      <code><![CDATA[$modelClass]]></code>
+      <code><![CDATA[$primaryKey]]></code>
+      <code><![CDATA[$schema]]></code>
+      <code><![CDATA[$singularHumanName]]></code>
+      <code><![CDATA[$singularVar]]></code>
+    </UnusedVariable>
+  </file>
+  <file src="src/Command/TestCommand.php">
+    <InternalClass>
+      <code><![CDATA[new Filesystem()]]></code>
+      <code><![CDATA[new Filesystem()]]></code>
+    </InternalClass>
+    <InternalMethod>
+      <code><![CDATA[find]]></code>
+      <code><![CDATA[findRecursive]]></code>
+    </InternalMethod>
+    <PossiblyUnusedParam>
+      <code><![CDATA[$type]]></code>
+    </PossiblyUnusedParam>
+    <PossiblyUnusedReturnValue>
+      <code><![CDATA[array<string>]]></code>
+    </PossiblyUnusedReturnValue>
+  </file>
+  <file src="src/Utility/Model/EnumParser.php">
+    <PossiblyFalseOperand>
+      <code><![CDATA[strpos($comment, '[enum]')]]></code>
+    </PossiblyFalseOperand>
+  </file>
+  <file src="src/Utility/Process.php">
+    <FalsableReturnStatement>
+      <code><![CDATA[$output]]></code>
+    </FalsableReturnStatement>
+    <PossiblyFalseArgument>
+      <code><![CDATA[$error]]></code>
+    </PossiblyFalseArgument>
+  </file>
+  <file src="src/View/BakeView.php">
+    <ImplementedReturnTypeMismatch>
+      <code><![CDATA[\Cake\Event\EventInterface]]></code>
+      <code><![CDATA[\Cake\Event\EventInterface]]></code>
+    </ImplementedReturnTypeMismatch>
+  </file>
+</files>
