@@ -29,3 +29,5 @@ phpunit.xml.dist export-ignore
 tests/test_app export-ignore
 tests/TestCase export-ignore
 tests/comparisons export-ignore
+psalm.xml export-ignore
+psalm-baseline.xml export-ignore
