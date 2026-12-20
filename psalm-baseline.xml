@@ -8,6 +8,11 @@
       <code><![CDATA[getText]]></code>
     </PossiblyNullReference>
   </file>
+  <file src="src/CodeGen/EntityPropertyBuilder.php">
+    <PossiblyFalseOperand>
+      <code><![CDATA[strrpos($class, '\\')]]></code>
+    </PossiblyFalseOperand>
+  </file>
   <file src="src/CodeGen/ImportHelper.php">
     <PossiblyFalseOperand>
       <code><![CDATA[strrpos($class, '\\', -1)]]></code>
@@ -55,6 +60,9 @@
       <code><![CDATA[$name]]></code>
       <code><![CDATA[$primaryKey]]></code>
     </PossiblyUnusedParam>
+    <RedundantCondition>
+      <code><![CDATA[isset($this->args)]]></code>
+    </RedundantCondition>
     <UnnecessaryVarAnnotation>
       <code><![CDATA[\Cake\ORM\Association]]></code>
     </UnnecessaryVarAnnotation>
