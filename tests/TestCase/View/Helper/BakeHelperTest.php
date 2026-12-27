@@ -17,8 +17,10 @@ declare(strict_types=1);
 namespace Bake\Test\TestCase\View\Helper;
 
 use Bake\Test\App\Model\Enum\BakeUserStatus;
+use Bake\Test\App\Model\Table\BakeArticlesTable;
 use Bake\View\BakeView;
 use Bake\View\Helper\BakeHelper;
+use BakeTest\Model\Table\AuthorsTable;
 use Cake\Database\Type\EnumType;
 use Cake\Http\Response;
 use Cake\Http\ServerRequest as Request;
@@ -198,5 +200,19 @@ PARSE
         $this->assertTrue($this->BakeHelper->enumSupportsLabel('status', $schema));
         $this->assertFalse($this->BakeHelper->enumSupportsLabel('username', $schema));
         $this->assertFalse($this->BakeHelper->enumSupportsLabel('does_not_exist', $schema));
+    }
+
+    public function testPatchEntityOptions(): void
+    {
+        $table = $this->fetchTable(BakeArticlesTable::class);
+        $res = $this->BakeHelper->patchEntityOptions($table);
+        $this->assertArrayHasKey('associated', $res);
+        $this->assertArrayHasKey('BakeTags', $res['associated']);
+        $this->assertCount(1, $res['associated']);
+        $this->assertEquals(['onlyIds' => true], $res['associated']['BakeTags']);
+
+        $table = $this->fetchTable(AuthorsTable::class);
+        $res = $this->BakeHelper->patchEntityOptions($table);
+        $this->assertEmpty($res);
     }
 }

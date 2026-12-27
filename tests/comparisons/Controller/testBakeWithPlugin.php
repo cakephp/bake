@@ -72,7 +72,17 @@ class BakeArticlesController extends AppController
     {
         $bakeArticle = $this->BakeArticles->get($id, contain: ['BakeTags']);
         if ($this->request->is(['patch', 'post', 'put'])) {
-            $bakeArticle = $this->BakeArticles->patchEntity($bakeArticle, $this->request->getData());
+            $bakeArticle = $this->BakeArticles->patchEntity(
+                $bakeArticle,
+                $this->request->getData(),
+                [
+                    'associated' => [
+                        'BakeTags' => [
+                            'onlyIds' => true,
+                        ],
+                    ],
+                ],
+            );
             if ($this->BakeArticles->save($bakeArticle)) {
                 $this->Flash->success(__d('BakeTest', 'The bake article has been saved.'));
 

@@ -13,9 +13,10 @@
  * @license       https://www.opensource.org/licenses/mit-license.php MIT License
  */
 #}
-{% set belongsTo = Bake.aliasExtractor(modelObj, 'BelongsTo') %}
-{% set belongsToMany = Bake.aliasExtractor(modelObj, 'belongsToMany') %}
-{% set compact = ["'#{singularName}'"] %}
+{%- set belongsTo = Bake.aliasExtractor(modelObj, 'BelongsTo') %}
+{%- set belongsToMany = Bake.aliasExtractor(modelObj, 'belongsToMany') %}
+{%- set patchOptions = Bake.patchEntityOptions(modelObj) %}
+{%- set compact = ["'#{singularName}'"] %}
     /**
      * Edit method
      *
@@ -30,7 +31,15 @@
         $this->Authorization->authorize(${{ singularName }});
 {% endif %}
         if ($this->request->is(['patch', 'post', 'put'])) {
+{% if patchOptions|length > 0 %}
+            ${{ singularName }} = $this->{{ currentModelName }}->patchEntity(
+                ${{ singularName }},
+                $this->request->getData(),
+                {{ Bake.exportArray(patchOptions, indentLevel: 4) }},
+            );
+{% else %}
             ${{ singularName }} = $this->{{ currentModelName }}->patchEntity(${{ singularName }}, $this->request->getData());
+{% endif %}
             if ($this->{{ currentModelName }}->save(${{ singularName }})) {
                 $this->Flash->success({% if plugin %}__d('{{ plugin }}', {% else %}__({% endif %}'The {{ singularHumanName|lower }} has been saved.'));
 

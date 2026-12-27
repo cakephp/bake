@@ -126,6 +126,28 @@ class BakeHelper extends Helper
     }
 
     /**
+     * Generate the options that edit actions should use for patchEntity().
+     *
+     * @param \Cake\ORM\Table $table The table instance to reflect options on.
+     * @return array An array of patchEntity options.
+     */
+    public function patchEntityOptions(Table $table): array
+    {
+        $belongsToMany = $this->aliasExtractor($table, 'belongsToMany');
+        if (count($belongsToMany) === 0) {
+            return [];
+        }
+        $output = [
+            'associated' => [],
+        ];
+        foreach ($belongsToMany as $alias) {
+            $output['associated'][$alias] = ['onlyIds' => true];
+        }
+
+        return $output;
+    }
+
+    /**
      * Returns details about the given class.
      *
      * The returned array holds the following keys:
