@@ -129,7 +129,7 @@ class BakeHelper extends Helper
      * Generate the options that edit actions should use for patchEntity().
      *
      * @param \Cake\ORM\Table $table The table instance to reflect options on.
-     * @return array An array of patchEntity options.
+     * @return array<string, mixed> An array of patchEntity options.
      */
     public function patchEntityOptions(Table $table): array
     {
