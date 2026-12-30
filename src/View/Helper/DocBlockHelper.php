@@ -53,9 +53,9 @@ class DocBlockHelper extends Helper
             if (strlen($annotation) > 1 && $annotation[0] === '@' && strpos($annotation, ' ') > 0) {
                 $type = substr($annotation, 0, strpos($annotation, ' '));
                 if (
-                    $this->annotationSpacing &&
-                    $previous !== false &&
-                    $previous !== $type
+                    $this->annotationSpacing
+                    && $previous !== false
+                    && $previous !== $type
                 ) {
                     $lines[] = '';
                 }

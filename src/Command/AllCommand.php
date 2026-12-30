@@ -108,9 +108,9 @@ class AllCommand extends BakeCommand
                 unset($options['attribute-routing'], $options['no-attribute-routing']);
             }
             if (
-                $this->args->hasOption('prefix') &&
-                !($command instanceof ControllerCommand) &&
-                !($command instanceof TemplateCommand)
+                $this->args->hasOption('prefix')
+                && !($command instanceof ControllerCommand)
+                && !($command instanceof TemplateCommand)
             ) {
                 unset($options['prefix']);
             }

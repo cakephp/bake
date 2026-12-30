@@ -377,8 +377,8 @@ class ModelCommand extends BakeCommand
                 $tables = $this->listAll();
                 // Check if association model could not be instantiated as a subclass but a generic Table instance instead
                 if (
-                    $associationTable::class === Table::class &&
-                    !in_array(Inflector::tableize($tmpModelName), $tables, true)
+                    $associationTable::class === Table::class
+                    && !in_array(Inflector::tableize($tmpModelName), $tables, true)
                 ) {
                     $allowAliasRelations = isset($this->args) && $this->args->getOption('skip-relation-check');
                     $found = $this->findTableReferencedBy($schema, $fieldName);
@@ -488,9 +488,9 @@ class ModelCommand extends BakeCommand
         foreach ($schema->constraints() as $constraint) {
             $constraintInfo = $schema->getConstraint($constraint);
             if (
-                $constraintInfo !== null &&
-                ($constraintInfo['type'] ?? null) === TableSchema::CONSTRAINT_UNIQUE &&
-                ($constraintInfo['columns'] ?? []) === [$keyField]
+                $constraintInfo !== null
+                && ($constraintInfo['type'] ?? null) === TableSchema::CONSTRAINT_UNIQUE
+                && ($constraintInfo['columns'] ?? []) === [$keyField]
             ) {
                 return true;
             }
@@ -529,9 +529,9 @@ class ModelCommand extends BakeCommand
 
                 $assoc = false;
                 if (
-                    $otherTableName !== $tableName &&
-                    !in_array($fieldName, $primaryKey) &&
-                    $fieldName === $foreignKey
+                    $otherTableName !== $tableName
+                    && !in_array($fieldName, $primaryKey)
+                    && $fieldName === $foreignKey
                 ) {
                     $assoc = [
                         'alias' => $otherModel->getAlias(),
@@ -576,10 +576,10 @@ class ModelCommand extends BakeCommand
             foreach ($otherSchema->columns() as $fieldName) {
                 $assoc = false;
                 if (
-                    $otherTableName !== $tableName &&
-                    !in_array($fieldName, $primaryKey) &&
-                    $fieldName === $foreignKey &&
-                    !$this->hasUniqueConstraintFor($otherSchema, $fieldName)
+                    $otherTableName !== $tableName
+                    && !in_array($fieldName, $primaryKey)
+                    && $fieldName === $foreignKey
+                    && !$this->hasUniqueConstraintFor($otherSchema, $fieldName)
                 ) {
                     $assoc = [
                         'alias' => $otherModel->getAlias(),
@@ -1058,8 +1058,8 @@ class ModelCommand extends BakeCommand
         $possiblyUniqueRules = [];
         foreach ($schemaFields as $field) {
             if (
-                !in_array($field, $uniqueConstraintsColumns, true) &&
-                in_array($field, $possiblyUniqueColumns, true)
+                !in_array($field, $uniqueConstraintsColumns, true)
+                && in_array($field, $possiblyUniqueColumns, true)
             ) {
                 $possiblyUniqueRules[] = ['name' => 'isUnique', 'fields' => [$field], 'options' => []];
             }
