@@ -253,6 +253,7 @@ class FixtureCommandTest extends TestCase
         $this->exec('bake fixture --connection test Articles');
 
         $this->assertExitCode(Command::CODE_SUCCESS);
+        $this->assertFileContains("<?php\ndeclare(strict_types=1);", $this->generatedFile);
         $this->assertFileContains('class ArticlesFixture extends TestFixture', $this->generatedFile);
         $this->assertFileNotContains('public $fields', $this->generatedFile);
         $this->assertFileNotContains('public $import', $this->generatedFile);
@@ -367,7 +368,7 @@ class FixtureCommandTest extends TestCase
         $this->generatedFile = $root . 'tests/Fixture/ArticlesFixture.php';
         $this->exec('bake fixture --connection test --plugin TestBake Articles');
 
-        $this->assertFileContains('<?php', $this->generatedFile);
+        $this->assertFileContains("<?php\ndeclare(strict_types=1);", $this->generatedFile);
         $this->assertFileContains('namespace TestBake\Test\Fixture;', $this->generatedFile);
         $this->assertFileContains('class ArticlesFixture', $this->generatedFile);
     }

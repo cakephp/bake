@@ -194,8 +194,8 @@ class EntityPropertyBuilder
     {
         $annotationType = $association->type();
         if (
-            $annotationType === Association::MANY_TO_MANY ||
-            $annotationType === Association::ONE_TO_MANY
+            $annotationType === Association::MANY_TO_MANY
+            || $annotationType === Association::ONE_TO_MANY
         ) {
             return 'array<' . $type . '>';
         }
